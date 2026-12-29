@@ -9,11 +9,7 @@
   <link rel="stylesheet" href="styles.css?v=20261017-recent30">
   <style>
     #visitStats { margin-top: 28px; }
-    #visitStats p, #visitStats table { font-size: 0.875rem; }
-    #visitStats table { width: min(100%, 360px); border-collapse: collapse; margin-top: 12px; }
-    #visitStats caption { text-align: left; color: var(--muted); padding: 4px 0; }
-    #visitStats :is(th, td) { padding: 6px 0; text-align: left; border-bottom: 1px solid #1b354d; }
-    #visitStats :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    #visitStats p { font-size: 0.875rem; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -262,15 +258,10 @@
     <section class="panel" id="visitStats" data-endpoint="https://notion-learning-views.learning-views-ee49a90a.workers.dev/views" aria-labelledby="visitTitle" hidden>
       <div class="panel-head"><h2 id="visitTitle">網頁瀏覽統計</h2></div>
       <p id="viewsStatus">今日 <strong id="viewsToday">—</strong> 次 · 累積 <strong id="viewsTotal">—</strong> 次</p>
-      <table>
-        <caption>近 7 日瀏覽次數</caption>
-        <thead><tr><th scope="col">日期</th><th scope="col">次數</th></tr></thead>
-        <tbody></tbody>
-      </table>
     </section>
   </main>
   <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
   <script src="app.js?v=20261229-3261"></script>
-  <script src="visits.js"></script>
+  <script src="visits.js?v=summary"></script>
 </body>
 </html>
