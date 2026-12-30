@@ -3,8 +3,24 @@ async function showVisits() {
   const endpoint = panel.dataset.endpoint;
   if (!endpoint || location.origin !== 'https://littleturtle0935.github.io') return;
 
+  const url = new URL(location.href);
+  const preference = url.searchParams.get('count-me');
+  const key = 'notion-learning-flow:exclude-visit';
+  let excluded = preference === 'no';
   try {
-    const response = await fetch(endpoint, {method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer'});
+    if (preference === 'no') localStorage.setItem(key, '1');
+    else if (preference === 'yes') localStorage.removeItem(key);
+    excluded = localStorage.getItem(key) === '1';
+    if (preference === 'no' || preference === 'yes') {
+      url.searchParams.delete('count-me');
+      history.replaceState(history.state, '', url);
+    }
+  } catch {
+    // The link still excludes this visit when browser storage is unavailable.
+  }
+
+  try {
+    const response = await fetch(endpoint, {method: excluded ? 'GET' : 'POST', credentials: 'omit', referrerPolicy: 'no-referrer'});
     if (!response.ok) throw new Error('Counter unavailable');
     const data = await response.json();
     const format = new Intl.NumberFormat('zh-TW');
